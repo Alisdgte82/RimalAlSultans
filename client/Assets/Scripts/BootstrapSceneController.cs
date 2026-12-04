@@ -12,27 +12,35 @@ public sealed class BootstrapSceneController : MonoBehaviour
 
     private async void Start()
     {
-        api = new SandKingsApiClient(apiConfig != null
-            ? apiConfig.ApiBaseUrl
-            : "https://api.example.invalid");
+        if (apiConfig == null)
+        {
+            if (statusText != null)
+                statusText.text = "لم تُعيّن إعدادات API";
+            return;
+        }
+
+        api = new SandKingsApiClient(apiConfig.ApiBaseUrl);
 
         var healthy = await api.CheckHealthAsync();
-        statusText.text = healthy ? "الخادم متصل" : "الخادم غير متصل";
+        if (statusText != null)
+            statusText.text = healthy ? "الخادم متصل" : "الخادم غير متصل";
     }
 
     public async void OnCreatePlayerPressed()
     {
-        if (api == null)
+        if (api == null || playerNameInput == null)
             return;
 
         try
         {
             var player = await api.CreatePlayerAsync(playerNameInput.text);
-            resultText.text = "تم إنشاء اللاعب: " + player.displayName;
+            if (resultText != null)
+                resultText.text = "تم إنشاء اللاعب: " + player.displayName;
         }
         catch (System.Exception exception)
         {
-            resultText.text = exception.Message;
+            if (resultText != null)
+                resultText.text = exception.Message;
         }
     }
 }

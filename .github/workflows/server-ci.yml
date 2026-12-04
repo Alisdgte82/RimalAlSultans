@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet restore server/SandKings.sln
+      - run: dotnet restore server/SandKings.Api/SandKings.Api.csproj
+      - run: dotnet restore server/SandKings.Api.Tests/SandKings.Api.Tests.csproj
       - run: dotnet build server/SandKings.sln --configuration Release --no-restore
+      - run: dotnet test server/SandKings.sln --configuration Release --no-build

@@ -16,6 +16,7 @@ jobs:
           unityVersion: 2022.3.62f2
           targetPlatform: Android
           buildMethod: SandKings.Build.AndroidBuilder.BuildAab
+          allowDirtyBuild: true
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
