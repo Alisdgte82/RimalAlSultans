@@ -1,0 +1,11 @@
+{
+  "contentVersion": "test-1",
+  "entries": [
+    {
+      "id": "resource.test_token",
+      "schemaVersion": 1,
+      "file": "resource.json",
+      "required": true
+    }
+  ]
+}

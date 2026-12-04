@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  companyName: Moon Games Group
+  productName: رمال السلاطين
+  Android:
+    AndroidMinSdkVersion: 24
+    AndroidTargetSdkVersion: 35
+    AndroidTargetArchitectures: 1
+    ScriptingBackend:
+      Android: 1
+    applicationIdentifier:
+      Android: com.moongames.rimalalsalatin

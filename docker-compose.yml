@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_DB: sandkings
+      POSTGRES_USER: sandkings
+      POSTGRES_PASSWORD: sandkings_dev_only
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: server/SandKings.Api/Dockerfile
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=sandkings;Username=sandkings;Password=sandkings_dev_only
+      ConnectionStrings__Redis: redis:6379
+    ports:
+      - "5081:8080"
+    depends_on:
+      - postgres
+      - redis
